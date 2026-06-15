@@ -10,6 +10,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <!-- ייבוא אייקונים -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- ייבוא ספריית html2pdf להורדה ישירה כ-PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" xintegrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     
     <script>
         tailwind.config = {
@@ -102,7 +104,10 @@
 <body class="text-gray-800 antialiased relative">
 
 <div class="print-button fixed bottom-6 left-6 flex flex-col sm:flex-row gap-3 z-50">
-    <button onclick="window.print()" class="bg-primary text-white w-14 h-14 rounded-full shadow-lg hover:bg-secondary transition-colors duration-300 focus:outline-none flex items-center justify-center" aria-label="הדפס קורות חיים" title="הדפס / שמור כ-PDF">
+    <button onclick="downloadPDF()" class="bg-red-600 text-white w-14 h-14 rounded-full shadow-lg hover:bg-red-700 transition-colors duration-300 focus:outline-none flex items-center justify-center" aria-label="הורד קובץ PDF" title="הורד קובץ PDF למחשב">
+        <i class="fas fa-file-pdf text-2xl"></i>
+    </button>
+    <button onclick="window.print()" class="bg-primary text-white w-14 h-14 rounded-full shadow-lg hover:bg-secondary transition-colors duration-300 focus:outline-none flex items-center justify-center" aria-label="הדפס קורות חיים" title="הדפס במדפסת / שמור דרך דפדפן">
         <i class="fas fa-print text-xl"></i>
     </button>
     <button onclick="downloadHTML()" class="bg-dark text-white w-14 h-14 rounded-full shadow-lg hover:bg-gray-700 transition-colors duration-300 focus:outline-none flex items-center justify-center" aria-label="הורד קובץ HTML" title="הורד כקובץ HTML למחשב">
@@ -122,6 +127,31 @@
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
+    }
+
+    function downloadPDF() {
+        const element = document.querySelector('.cv-container');
+        // הסתרת הכפתורים לפני יצירת ה-PDF כדי שלא יופיעו בו בטעות
+        const buttons = document.querySelector('.print-button');
+        buttons.style.display = 'none';
+
+        const opt = {
+            margin:       [5, 0, 5, 0], // שוליים
+            filename:     'cv_natela_shtivelman.pdf',
+            image:        { type: 'jpeg', quality: 0.98 },
+            html2canvas:  { 
+                scale: 2, 
+                useCORS: true, 
+                windowWidth: 1024 // מכריח את הרינדור להיות בתצוגת מחשב גם אם לוחצים מהנייד
+            },
+            jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        };
+
+        // יצירת ה-PDF
+        html2pdf().set(opt).from(element).save().then(() => {
+            // החזרת הכפתורים לאחר סיום ההורדה
+            buttons.style.display = 'flex';
+        });
     }
 </script>
 
