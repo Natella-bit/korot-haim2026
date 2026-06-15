@@ -57,6 +57,10 @@
 
         /* סגנונות להדפסה - כדי שהמסמך ייראה טוב ב-PDF */
         @media print {
+            @page {
+                size: A4 portrait; /* הגדרת גודל עמוד ל-A4 */
+                margin: 0.5cm; /* שוליים להדפסה פיזית */
+            }
             body {
                 background-color: white;
             }
@@ -65,6 +69,8 @@
                 box-shadow: none;
                 border-radius: 0;
                 max-width: 100%;
+                width: 210mm; /* רוחב מדויק של A4 */
+                min-height: 297mm; /* גובה מינימלי של A4 */
             }
             /* הסתרת כפתור ההדפסה בזמן ההדפסה עצמה */
             .print-button {
@@ -136,15 +142,20 @@
         buttons.style.display = 'none';
 
         const opt = {
-            margin:       [5, 0, 5, 0], // שוליים
+            margin:       [5, 5, 5, 5], // שוליים במילימטרים (קצת מכל צד)
             filename:     'cv_natela_shtivelman.pdf',
             image:        { type: 'jpeg', quality: 0.98 },
             html2canvas:  { 
                 scale: 2, 
                 useCORS: true, 
-                windowWidth: 1024 // מכריח את הרינדור להיות בתצוגת מחשב גם אם לוחצים מהנייד
+                windowWidth: 1024, // מכריח את הרינדור להיות בתצוגת מחשב גם אם לוחצים מהנייד
+                letterRendering: true
             },
-            jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            jsPDF:        { 
+                unit: 'mm', 
+                format: 'a4', // הגדרה מפורשת של A4
+                orientation: 'portrait' 
+            }
         };
 
         // יצירת ה-PDF
