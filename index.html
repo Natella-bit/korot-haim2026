@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>נטלה שטיבלמן - קורות חיים</title>
+    <!-- שימוש ב-Tailwind CSS לעיצוב מהיר ומודרני -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- ייבוא פונט גוגל 'Assistant' שמותאם לעברית -->
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- ייבוא אייקונים -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Assistant', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#1e3a8a', // כחול עמוק
+                        secondary: '#3b82f6', // כחול בהיר יותר
+                        accent: '#10b981', // ירוק רענן להדגשות
+                        light: '#f8fafc',
+                        dark: '#1e293b',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #e2e8f0;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+        
+        .cv-container {
+            max-width: 950px;
+            margin: 2rem auto;
+            background-color: white;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        @media md {
+            .cv-container {
+                flex-direction: row;
+            }
+        }
+
+        /* סגנונות להדפסה - כדי שהמסמך ייראה טוב ב-PDF */
+        @media print {
+            body {
+                background-color: white;
+            }
+            .cv-container {
+                margin: 0;
+                box-shadow: none;
+                border-radius: 0;
+                max-width: 100%;
+            }
+            /* הסתרת כפתור ההדפסה בזמן ההדפסה עצמה */
+            .print-button {
+                display: none;
+            }
+        }
+
+        .timeline-dot {
+            position: absolute;
+            right: -0.4rem;
+            top: 0.3rem;
+            width: 0.8rem;
+            height: 0.8rem;
+            border-radius: 50%;
+            background-color: #3b82f6;
+            border: 2px solid white;
+        }
+        
+        .timeline-line {
+            border-right: 2px solid #e2e8f0;
+            padding-right: 1.5rem;
+            position: relative;
+        }
+
+        /* הגדרות חלוקת עמודים להדפסה - שומר על פסקאות שלמות בעמוד */
+        .page-break-inside-avoid {
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+        
+        /* צבעי רקע משתנים לסקשנים */
+        .section-bg-1 { background-color: #ffffff; }
+        .section-bg-2 { background-color: #f8fafc; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
+        .section-bg-3 { background-color: #f0f9ff; }
+    </style>
+</head>
+<body class="text-gray-800 antialiased relative">
+
+<div class="print-button fixed bottom-6 left-6 flex flex-col sm:flex-row gap-3 z-50">
+    <button onclick="window.print()" class="bg-primary text-white w-14 h-14 rounded-full shadow-lg hover:bg-secondary transition-colors duration-300 focus:outline-none flex items-center justify-center" aria-label="הדפס קורות חיים" title="הדפס / שמור כ-PDF">
+        <i class="fas fa-print text-xl"></i>
+    </button>
+    <button onclick="downloadHTML()" class="bg-dark text-white w-14 h-14 rounded-full shadow-lg hover:bg-gray-700 transition-colors duration-300 focus:outline-none flex items-center justify-center" aria-label="הורד קובץ HTML" title="הורד כקובץ HTML למחשב">
+        <i class="fab fa-html5 text-2xl"></i>
+    </button>
+</div>
+
+<script>
+    function downloadHTML() {
+        const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], {type: 'text/html;charset=utf-8'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'cv_natela_shtivelman.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+</script>
+
+<div class="cv-container md:flex-row min-h-screen">
+    
+    <!-- Sidebar / סרגל צד -->
+    <aside class="bg-primary text-white md:w-1/3 p-8 flex flex-col">
+        <div class="text-center mb-10">
+            <!-- תמונת פרופיל -->
+            <img src="natella.png" alt="נטלה שטיבלמן" class="w-32 h-32 mx-auto rounded-full object-cover mb-4 shadow-md border-4 border-secondary/30 bg-white" onerror="this.src='https://placehold.co/150x150/ffffff/1e3a8a?text=N'">
+            <h1 class="text-4xl font-bold tracking-tight mb-2">נטלה שטיבלמן</h1>
+            <h2 class="text-xl text-blue-200 font-medium">אחות מומחית קלינית בסוכרת</h2>
+        </div>
+
+        <div class="space-y-8 flex-grow">
+            <!-- פרטים אישיים -->
+            <div class="section">
+                <h3 class="text-lg font-bold border-b border-blue-400/50 pb-2 mb-4 uppercase tracking-wider text-blue-100"><i class="fas fa-address-card ml-2"></i>פרטים אישיים</h3>
+                <ul class="space-y-3 text-sm">
+                    <li class="flex items-center"><i class="fas fa-envelope w-6 text-blue-300"></i> nshtivelman@gmail.com</li>
+                    <li class="flex items-center"><i class="fas fa-phone w-6 text-blue-300"></i> 052-4205552</li>
+                    <li class="flex items-start"><i class="fas fa-map-marker-alt w-6 mt-1 text-blue-300"></i> <span>גדרון 26,<br>כרמיאל</span></li>
+                    <li class="flex items-center"><i class="fas fa-id-card w-6 text-blue-300"></i> ת.ז: 307786947</li>
+                    <li class="flex items-center"><i class="fas fa-birthday-cake w-6 text-blue-300"></i> 17/1/1978</li>
+                </ul>
+            </div>
+
+            <!-- מיומנויות -->
+            <div class="section">
+                <h3 class="text-lg font-bold border-b border-blue-400/50 pb-2 mb-4 uppercase tracking-wider text-blue-100"><i class="fas fa-star ml-2"></i>מיומנויות בולטות</h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="bg-blue-800/50 px-3 py-1 rounded-full text-sm font-medium border border-blue-700">יחסי אנוש מעולים</span>
+                    <span class="bg-blue-800/50 px-3 py-1 rounded-full text-sm font-medium border border-blue-700">התמדה</span>
+                    <span class="bg-blue-800/50 px-3 py-1 rounded-full text-sm font-medium border border-blue-700">יוזמה ומנהיגות</span>
+                    <span class="bg-blue-800/50 px-3 py-1 rounded-full text-sm font-medium border border-blue-700">הישגיות</span>
+                    <span class="bg-blue-800/50 px-3 py-1 rounded-full text-sm font-medium border border-blue-700">ניהול צוות</span>
+                    <span class="bg-blue-800/50 px-3 py-1 rounded-full text-sm font-medium border border-blue-700">הובלת תהליכים</span>
+                </div>
+            </div>
+
+            <!-- שפות -->
+            <div class="section">
+                <h3 class="text-lg font-bold border-b border-blue-400/50 pb-2 mb-4 uppercase tracking-wider text-blue-100"><i class="fas fa-language ml-2"></i>שפות</h3>
+                <ul class="space-y-2 text-sm">
+                    <li class="flex justify-between items-center">
+                        <span>רוסית</span>
+                        <span class="text-xs bg-accent text-white px-2 py-0.5 rounded">שפת אם</span>
+                    </li>
+                    <li class="flex justify-between items-center">
+                        <span>עברית</span>
+                        <span class="text-xs bg-secondary text-white px-2 py-0.5 rounded">שוטפת</span>
+                    </li>
+                    <li class="flex justify-between items-center">
+                        <span>אנגלית</span>
+                        <span class="text-xs bg-blue-400 text-white px-2 py-0.5 rounded">טובה מאוד</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- הצטיינות -->
+            <div class="section">
+                 <h3 class="text-lg font-bold border-b border-blue-400/50 pb-2 mb-4 uppercase tracking-wider text-blue-100"><i class="fas fa-award ml-2"></i>הצטיינות והוקרה</h3>
+                 <ul class="space-y-3 text-sm">
+                    <li class="flex items-start">
+                        <i class="fas fa-trophy text-yellow-400 mt-1 ml-2"></i>
+                        <span><strong>2024:</strong> מקום ראשון בהאקתון האחיות הראשון בנושא כף רגל סוכרתית</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-trophy text-yellow-400 mt-1 ml-2"></i>
+                        <span><strong>2022:</strong> עובדת מצטיינת, מרכז רפואי זיו</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-trophy text-yellow-400 mt-1 ml-2"></i>
+                        <span><strong>2021:</strong> עובדת מצטיינת, חטיבת מרכזים רפואיים ממשלתיים</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-trophy text-yellow-400 mt-1 ml-2"></i>
+                        <span><strong>2020:</strong> עובדת מצטיינת, מרכז רפואי זיו</span>
+                    </li>
+                 </ul>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content / תוכן מרכזי -->
+    <main class="md:w-2/3 bg-white flex flex-col">
+        
+        <!-- תקציר -->
+        <section class="p-8 md:p-10 section-bg-1 page-break-inside-avoid">
+            <h2 class="text-2xl font-bold text-dark border-b-2 border-primary pb-2 mb-4 inline-block"><i class="fas fa-user-circle text-secondary ml-2"></i>פרופיל מקצועי</h2>
+            <p class="text-gray-700 text-lg leading-relaxed bg-blue-50 p-4 rounded-lg border-r-4 border-primary shadow-sm">
+                אחות מוסמכת ומומחית קלינית בסוכרת, בעלת ניסיון עשיר קליני וניהולי. מובילת תהליכי איכות, מחקר וחדשנות במערכת הבריאות, תוך התמקדות בטיפול הוליסטי מותאם אישית, בניית פרוטוקולים והדרכת צוותים רפואיים.
+            </p>
+        </section>
+
+        <!-- ניסיון תעסוקתי -->
+        <section class="p-8 md:p-10 section-bg-2">
+            <h2 class="text-2xl font-bold text-dark border-b-2 border-primary pb-2 mb-6 inline-block"><i class="fas fa-briefcase text-secondary ml-2"></i>ניסיון תעסוקתי</h2>
+            
+            <div class="space-y-6">
+                <!-- תפקיד 1 -->
+                <div class="timeline-line page-break-inside-avoid">
+                    <div class="timeline-dot"></div>
+                    <div class="flex flex-col md:flex-row md:justify-between md:items-baseline mb-2">
+                        <h3 class="text-xl font-bold text-dark">אחות מומחית קלינית בסוכרת <span class="text-lg font-normal text-secondary">(משרה מלאה)</span></h3>
+                        <span class="text-sm font-bold text-secondary bg-blue-50 px-3 py-1 rounded-full whitespace-nowrap mt-1 md:mt-0">ינואר 2025 - היום</span>
+                    </div>
+                    <p class="text-md font-semibold text-gray-600 mb-3">מרכז רפואי זיו</p>
+                    
+                    <div class="mb-3">
+                        <h4 class="font-bold text-primary text-sm mb-1">אחות אחראית מרפאת סוכרת מבוגרים</h4>
+                        <p class="text-sm text-gray-700 pr-2 border-r-2 border-blue-200">איזון מטופלים מורכבים, התאמת טכנולוגיות מתקדמות (משאבות אינסולין, סנסורים), הדרכה לאורח חיים בריא, מניעה וניהול קליני של סיבוכי סוכרת בגישה הוליסטית.</p>
+                    </div>
+
+                    <div class="mb-3">
+                        <h4 class="font-bold text-primary text-sm mb-1">אחות אחראית מרפאת טיפול בעודף משקל והשמנה</h4>
+                        <p class="text-sm text-gray-700 pr-2 border-r-2 border-blue-200">ניהול הטיפול התרופתי וההתנהגותי, ליווי אישי של מטופלים בתהליכי ירידה במשקל, ובניית תוכניות התערבות מולטי-דיסציפלינריות למניעת תחלואה נלווית.</p>
+                    </div>
+
+                    <ul class="list-none text-gray-700 space-y-1 text-sm mt-3">
+                        <li><i class="fas fa-check text-accent text-xs ml-2"></i>הובלת מאמני סוכרת מוסדיים והדרכת צוותים.</li>
+                        <li><i class="fas fa-check text-accent text-xs ml-2"></i>הובלת הכשרות בתחום סוכרת בשיתוף עם ביה"ס האקדמי לאחיות זיו צפת.</li>
+                        <li><i class="fas fa-check text-accent text-xs ml-2"></i>בניית פרוטוקולי טיפול רוחביים: סוכרת הריונית, כף רגל סוכרתית, ומטופל באשפוז.</li>
+                    </ul>
+                    
+                    <div class="mt-4 bg-blue-50/50 p-3 rounded border border-blue-100 shadow-sm">
+                        <h4 class="font-bold text-primary text-sm mb-1"><i class="fas fa-stethoscope ml-1 text-secondary"></i>מכבי שירותי בריאות - יועצת חיצונית</h4>
+                        <p class="text-sm text-gray-700">יועצת חיצונית לרופאי משפחה עבור מטופלי סוכרת במרחב כרמיאל-משגב, קידום איזון קליני ותמיכה בהחלטות טיפוליות מורכבות.</p>
+                    </div>
+                </div>
+
+                <!-- תפקיד 2 -->
+                <div class="timeline-line page-break-inside-avoid">
+                    <div class="timeline-dot"></div>
+                    <div class="flex flex-col md:flex-row md:justify-between md:items-baseline mb-2">
+                        <h3 class="text-xl font-bold text-dark">מרכזת תחום איכות</h3>
+                        <span class="text-sm font-bold text-secondary bg-blue-50 px-3 py-1 rounded-full whitespace-nowrap mt-1 md:mt-0">2021 - 2025</span>
+                    </div>
+                    <p class="text-md font-semibold text-gray-600 mb-2">מרכז רפואי זיו</p>
+                    <ul class="list-none text-gray-700 space-y-1 text-sm">
+                        <li><i class="fas fa-check text-accent text-xs ml-2"></i>הובלת תהליכי איכות פנים ארגוניים ושיפור עקבי של מדדים לאומיים.</li>
+                        <li><i class="fas fa-check text-accent text-xs ml-2"></i>הטמעת סטנדרטים בינלאומיים של JCI, ביצוע מבדקי פנים (Tracer) והובלת צוותי שיפור.</li>
+                        <li><i class="fas fa-check text-accent text-xs ml-2"></i>ניתוח אירועי בטיחות מורכבים (RCA), בניית תוכניות התערבות והפקת לקחים מערכתית לשיפור בטיחות המטופל.</li>
+                        <li><i class="fas fa-check text-accent text-xs ml-2"></i>ניהול צוות נאמני איכות והובלת פורום איכות מוסדי, לצד כתיבה ועדכון נהלי ארגון.</li>
+                    </ul>
+                </div>
+
+                <!-- תפקיד 3 -->
+                <div class="timeline-line page-break-inside-avoid">
+                    <div class="timeline-dot"></div>
+                    <div class="flex flex-col md:flex-row md:justify-between md:items-baseline mb-2">
+                        <h3 class="text-xl font-bold text-dark">אחות מומחית סוכרת - משלחת הומניטרית</h3>
+                        <span class="text-sm font-bold text-gray-500 whitespace-nowrap mt-1 md:mt-0">אפריל 2022</span>
+                    </div>
+                    <p class="text-md font-semibold text-gray-600 mb-1">בית חולים שדה, אוקראינה</p>
+                    <p class="text-sm text-gray-700"><i class="fas fa-info-circle text-primary ml-1"></i>השתתפות פעילה במשלחת בזמן הפלישה הרוסית; זכייה בתעודת הוקרה ממשרד הבריאות, משרד החוץ והמוסד.</p>
+                </div>
+
+                <!-- תפקיד 4 -->
+                <div class="timeline-line page-break-inside-avoid">
+                    <div class="timeline-dot"></div>
+                    <div class="flex flex-col md:flex-row md:justify-between md:items-baseline mb-2">
+                        <h3 class="text-xl font-bold text-dark">מרצה בחוג לסיעוד ומרצה בכנסים</h3>
+                        <span class="text-sm font-bold text-gray-500 whitespace-nowrap mt-1 md:mt-0">2020 - 2022</span>
+                    </div>
+                    <p class="text-md font-semibold text-gray-600 mb-1">מכללת צפת / מרכז רפואי רמב"ם</p>
+                    <ul class="list-none text-gray-700 space-y-1 text-sm">
+                        <li><i class="fas fa-chalkboard-teacher text-accent text-xs ml-2"></i>מרצה בחוג לסיעוד (תחום סוכרת) במכללת צפת.</li>
+                        <li><i class="fas fa-bullhorn text-accent text-xs ml-2"></i>מרצה בכנסים, וובינרים, ובמרכז הכשרה רמב"ם בנושאי סוכרת והשמנה.</li>
+                    </ul>
+                </div>
+
+                <!-- תפקיד 5 -->
+                <div class="timeline-line page-break-inside-avoid">
+                    <div class="timeline-dot"></div>
+                    <div class="flex flex-col md:flex-row md:justify-between md:items-baseline mb-2">
+                        <h3 class="text-xl font-bold text-dark">סגנית אחות אחראית, יולדות והריון בסיכון</h3>
+                        <span class="text-sm font-bold text-gray-500 whitespace-nowrap mt-1 md:mt-0">2008 - 2021</span>
+                    </div>
+                    <p class="text-md font-semibold text-gray-600">מרכז רפואי זיו</p>
+                </div>
+                
+                <!-- תפקידי עבר מקובצים -->
+                <div class="mt-4 pt-4 border-t border-dashed border-gray-300 page-break-inside-avoid">
+                    <h4 class="text-md font-bold text-gray-500 mb-2">תפקידים קודמים בולטים:</h4>
+                    <ul class="list-disc list-inside text-sm text-gray-600 space-y-1">
+                        <li><strong>ראש צוות מחלקת קורונה</strong>, מרכז רפואי זיו (מרץ-מאי 2020)</li>
+                        <li><strong>מדריכה קלינית (מרכז סימולציות)</strong>, מכללת עמק יזרעאל (2012-2014)</li>
+                        <li><strong>אחות במחלקה משולבת ואחות מן השורה</strong> (1999-2008)</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- מחקרים אקדמיים וקליניים -->
+        <section class="p-8 md:p-10 section-bg-3 border-y border-blue-100 page-break-inside-avoid">
+             <h2 class="text-2xl font-bold text-dark border-b-2 border-primary pb-2 mb-6 inline-block"><i class="fas fa-microscope text-secondary ml-2"></i>מחקר קליני ואקדמי</h2>
+             <div class="space-y-4">
+                 <div class="bg-white p-4 rounded-lg shadow-sm border border-blue-50">
+                     <h3 class="font-bold text-primary mb-1">השפעת מודל טיפול היברידי בסוכרת</h3>
+                     <p class="text-sm text-gray-700">השתתפות בפרויקט "כוכבי מחקר זיו" והובלת מחקר: "The effect of a hybrid treatment model on compliance, diabetic control, and newborn outcomes of women with gestational/pregestational diabetes".</p>
+                 </div>
+                 <div class="bg-white p-4 rounded-lg shadow-sm border border-blue-50">
+                     <h3 class="font-bold text-primary mb-1">חוויה מקצועית של צוותים רפואיים במשלחת הומניטרית (אוקראינה)</h3>
+                     <p class="text-sm text-gray-700 mb-2">הובלת מחקר על חוויותיהם המקצועיות של רופאים ואחיות שעבדו בבית חולים שדה בעת הפלישה הרוסית לאוקראינה.</p>
+                     <p class="text-xs text-gray-600 font-semibold bg-blue-50 p-2 rounded inline-block"><i class="fas fa-award ml-1 text-accent"></i>הוצג בכנס איכות לרפואה (2023) | התקבל להצגה פרונטלית בכנס סיעוד בינלאומי SIGMA באנגליה.</p>
+                 </div>
+                 <div class="bg-white p-4 rounded-lg shadow-sm border border-blue-50">
+                     <h3 class="font-bold text-primary mb-1">מחקרים פעילים בהובלה</h3>
+                     <ul class="list-disc list-inside text-sm text-gray-700 space-y-1">
+                         <li>מובילה מחקר בנושא <strong>טיפול בהשמנה</strong>.</li>
+                         <li>משתתפת במחקר פעיל בנושא <strong>כף רגל סוכרתית</strong>.</li>
+                     </ul>
+                 </div>
+             </div>
+        </section>
+
+        <div class="p-8 md:p-10 section-bg-1">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- השכלה -->
+                <section class="page-break-inside-avoid">
+                    <h2 class="text-2xl font-bold text-dark border-b-2 border-primary pb-2 mb-6 inline-block"><i class="fas fa-graduation-cap text-secondary ml-2"></i>השכלה רשמית</h2>
+                    <div class="space-y-4">
+                        <div class="bg-gray-50 p-4 rounded-lg border border-gray-100">
+                            <h3 class="font-bold text-dark">תואר מומחה בסיעוד - סוכרת</h3>
+                            <p class="text-sm text-gray-600">מרכז ההכשרה רמב"ם | 2019 - 2021</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg border border-gray-100">
+                            <h3 class="font-bold text-dark">תואר MA בסיעוד</h3>
+                            <p class="text-sm text-gray-600">אוניברסיטת תל אביב | 2012 - 2014</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg border border-gray-100">
+                            <h3 class="font-bold text-dark">תואר BA בניהול מערכות בריאות</h3>
+                            <p class="text-sm text-gray-600">מכללת עמק יזרעאל | 2005 - 2007</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg border border-gray-100">
+                            <h3 class="font-bold text-dark">תעודת אחות מוסמכת</h3>
+                            <p class="text-sm text-gray-600">ביה"ס לסיעוד ע"ש שרמן | 1996 - 1999</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- קורסים (נבחרים) -->
+                <section class="page-break-inside-avoid">
+                    <h2 class="text-2xl font-bold text-dark border-b-2 border-primary pb-2 mb-6 inline-block"><i class="fas fa-certificate text-secondary ml-2"></i>הכשרות מקצועיות</h2>
+                    <ul class="space-y-3 text-sm text-gray-700">
+                        <li class="flex items-start"><i class="fas fa-angle-left text-primary mt-1 ml-2"></i><strong>בינה מלאכותית באחיות: מהלכה למעשה</strong><br><span class="text-gray-500">אוניברסיטת ת"א, לימודי המשך (2026)</span></li>
+                        <li class="flex items-start"><i class="fas fa-angle-left text-primary mt-1 ml-2"></i><strong>לימודי המשך "טיפול בעודף משקל והשמנה"</strong><br><span class="text-gray-500">אוניברסיטת ת"א (2025-2026)</span></li>
+                        <li class="flex items-start"><i class="fas fa-angle-left text-primary mt-1 ml-2"></i><strong>Gateway to Health Tech program</strong><br><span class="text-gray-500">(2025)</span></li>
+                        <li class="flex items-start"><i class="fas fa-angle-left text-primary mt-1 ml-2"></i><strong>קורס GCP (Good Clinical Practice)</strong><br><span class="text-gray-500">(2024)</span></li>
+                        <li class="flex items-start"><i class="fas fa-angle-left text-primary mt-1 ml-2"></i><strong>פיתוח מנהלים מובילי איכות</strong><br><span class="text-gray-500">מ.ט.ס (2022)</span></li>
+                        <li class="flex items-start"><i class="fas fa-angle-left text-primary mt-1 ml-2"></i><strong>קורס על-בסיסי בסוכרת</strong><br><span class="text-gray-500">רמב"ם (2017-2018)</span></li>
+                        <li class="flex items-start"><i class="fas fa-angle-left text-primary mt-1 ml-2"></i><strong>קורס על-בסיסי ילודים ופגים</strong><br><span class="text-gray-500">רמב"ם (2002-2003)</span></li>
+                    </ul>
+                </section>
+            </div>
+            
+            <!-- התנדבות -->
+            <section class="mt-8 pt-6 border-t border-gray-200 page-break-inside-avoid">
+                 <h2 class="text-xl font-bold text-dark mb-4"><i class="fas fa-hands-helping text-secondary ml-2"></i>מעורבות חברתית</h2>
+                 <div class="flex flex-col sm:flex-row gap-4">
+                     <div class="bg-blue-50 p-3 rounded-lg flex-1 border border-blue-100">
+                         <h4 class="font-bold text-sm text-primary">ליווי קייטנות סוכרת נעורים</h4>
+                         <p class="text-xs text-gray-600">יולי-אוגוסט 2022</p>
+                     </div>
+                     <div class="bg-blue-50 p-3 rounded-lg flex-1 border border-blue-100">
+                         <h4 class="font-bold text-sm text-primary">עזרה ליוצאי שואה</h4>
+                         <p class="text-xs text-gray-600">עיריית כרמיאל, 2020 - היום</p>
+                     </div>
+                 </div>
+            </section>
+        </div>
+
+    </main>
+</div>
+
+</body>
+</html>
